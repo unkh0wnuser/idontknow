@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hey!</title>
+<meta name="claude:search" content="A quiet, dark confession letter website that opens on a single word, hey, then reveals a long letter in chapters over softly falling snow. Black and grey, minimal and melancholy, like a sad love letter or a moody personal page. Ends with four songs and a signature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#121214;--line:#232326;--ink:#d9d9d6;--dim:#8a8a87;--faint:#4a4a4c;--hi:#f2f2ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;color:var(--hi);margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--hi);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity 1.6s ease,visibility 1.6s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate h1{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:300;font-size:clamp(28px,5vw,48px);letter-spacing:0;animation:breathe 5s ease-in-out infinite}
+#gate button{margin-top:36px;background:none;border:1px solid var(--faint);color:var(--dim);padding:12px 30px;min-height:44px;border-radius:999px;font-size:14px;letter-spacing:.04em;transition:border-color .4s,color .4s}
+#gate button:hover{border-color:var(--ink);color:var(--hi)}
+#gate small{display:block;margin-top:18px;color:var(--faint);font-size:13px}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+</style>
+<div id="gate" role="dialog" aria-label="Opening">
+  <div>
+    <h1>hey</h1>
+    <button id="open" type="button">open</button>
+    <small>take your time.</small>
+  </div>
+</div>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+header b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:22px;color:var(--hi)}
+nav{display:flex;gap:clamp(14px,3vw,28px);font-size:14px}
+nav a{text-decoration:none;color:var(--dim);padding:10px 0}
+nav a:hover{color:var(--hi)}
+</style>
+<header>
+  <div class="wrap">
+    <b>hey.</b>
+    <nav aria-label="Sections">
+      <a href="#letter">letter</a>
+      <a href="#songs">songs</a>
+      <a href="#end">from</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+#hero{position:relative;min-height:calc(100svh - 61px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+#rain{position:absolute;inset:0;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 8%,transparent 60%);pointer-events:none}
+#hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,10vh,110px)}
+#hero h2{font-size:clamp(44px,8vw,104px);max-width:12ch}
+#hero h2 i{color:var(--dim)}
+#hero p{max-width:46ch;color:var(--dim);margin:28px 0 0}
+.down{display:inline-block;margin-top:40px;font-size:13px;color:var(--faint);text-decoration:none;letter-spacing:.04em}
+.down:hover{color:var(--ink)}
+</style>
+<section id="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="reveal">I'm tired of hiding <i>what's in my soul.</i></h2>
+    <p class="reveal">I don't know if you feel the same way. Maybe rejection will hurt, but at least I'll finally know the truth.</p>
+    <a class="down" href="#letter">scroll, slowly ↓</a>
+  </div>
+</section>
+
+<style>
+#letter{padding:clamp(72px,12vh,140px) 0}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,5vw,80px);padding:clamp(48px,8vh,90px) 0;border-top:1px solid var(--line)}
+.ch:first-child{border-top:0;padding-top:0}
+.ch h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;font-size:clamp(28px,3.6vw,42px);line-height:1.1;color:var(--dim);margin:0;position:sticky;top:96px;align-self:start}
+.ch p{margin:0 0 1.3em;max-width:62ch}
+.ch p:last-child{margin-bottom:0}
+.pull{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3vw,36px);line-height:1.25;color:var(--hi);border-left:1px solid var(--faint);padding-left:22px;margin:1.6em 0!important}
+.ask{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(40px,6vw,72px);line-height:1.1;color:var(--hi);margin:1.2em 0 0!important}
+@media(max-width:760px){.ch{grid-template-columns:minmax(0,1fr)}.ch h3{position:static}}
+</style>
+<section id="letter">
+  <div class="wrap">
+
+    <article class="ch">
+      <h3 class="reveal">the truth</h3>
+      <div class="reveal">
+        <p>I don't know if you feel the same way, but I'm tired of hiding what's in my heart.</p>
+        <p>Maybe rejection will hurt, but at least I'll finally know the truth.</p>
+      </div>
+    </article>
+
+    <article class="ch">
+      <h3 class="reveal">from afar</h3>
+      <div class="reveal">
+        <p>But I also respect the fact that you might already have feelings for someone else. I understand that I can't force you to feel the same way about me, and I would never want to make you uncomfortable because of my feelings.</p>
+        <p class="pull">So please, just let me admire you from afar. Let me like you quietly, in my own way, for as long as these feelings stay.</p>
+        <p>And if you end up liking someone else, or if you never feel the same way about me, that's completely okay. Your feelings are valid, and I respect and understand them wholeheartedly.</p>
+      </div>
+    </article>
+
+    <article class="ch">
+      <h3 class="reveal">that little glare</h3>
+      <div class="reveal">
+        <p>Even the slightest signs of your anger, or the way you give me that little glare, are enough to make me worry about you. Every time you get upset with me, I find myself worrying and trying to be patient. What I fear the most is the thought of you hating me or no longer wanting me around.</p>
+        <p>But there's something else I feel, something I can't quite explain. Every time you get mad at me and look at me with those eyes, I somehow find myself falling for you a little more. It's strange, isn't it?</p>
+        <p>I don't know why I feel this way. I worry about making you upset, and I'm afraid of losing the place I have in your heart. Yet somehow, even those little moments when you glare at me make my heart flutter.</p>
+        <p class="pull">Funny how the same person who makes me worry so much is also the person who makes my heart beat a little faster.</p>
+      </div>
+    </article>
+
+    <article class="ch">
+      <h3 class="reveal">honestly</h3>
+      <div class="reveal">
+        <p>Honestly, I have feelings for you that go far beyond what I ever expected. I don't know exactly when they started, but somehow, little by little, you became someone who makes my ordinary days feel special.</p>
+        <p>I love your smile, the way you talk, and even the smallest things about you can make me smile without you realizing it. Maybe you don't know just how much of an impact you have on my heart.</p>
+        <p>I know things have felt a little different between us lately, and sometimes I feel like we're not as close as we used to be.</p>
+      </div>
+    </article>
+
+    <article class="ch">
+      <h3 class="reveal">not a game</h3>
+      <div class="reveal">
+        <p>I don't know what's going through your mind, but I don't want you to ever think that my feelings are just a game. I'm not here to play with your emotions, waste your time, or make you feel like you're just another option.</p>
+        <p>I genuinely want to get to know you better, understand you, and hopefully build something meaningful with you, if that's something you want too.</p>
+        <p>I'm not expecting you to feel the same way immediately. You can take all the time you need to understand your own feelings. I'll respect your feelings and whatever decision you make.</p>
+        <p class="pull">I just want you to know that what I feel is genuine, and you truly mean something special to me.</p>
+        <p>I'm tired of hiding it, and I don't want to pretend anymore....</p>
+        <p class="ask">will you..?</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+#songs{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(72px,12vh,130px) 0}
+#songs h2{font-size:clamp(36px,5vw,56px)}
+#songs .sub{color:var(--dim);margin:14px 0 48px;max-width:50ch}
+.grid{display:flex;flex-direction:column;gap:14px;max-width:820px}
+.song{border:1px solid var(--line);border-radius:6px;padding:18px 22px;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:20px;transition:border-color .4s}
+.song:hover{border-color:var(--faint)}
+.song .info{display:flex;flex-direction:column}
+.song .disc{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 18%,#2a2a2c 19% 21%,#161618 22% 100%);border:1px solid var(--line)}
+.song:hover .disc{animation:spin 4s linear infinite}
+.song h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:26px;line-height:1.1;margin:0;color:var(--hi)}
+.song span{color:var(--dim);font-size:15px}
+.song a{font-size:14px;white-space:nowrap;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.song a:hover{color:var(--hi);text-decoration:underline;text-underline-offset:4px}
+.song iframe{grid-column:1/-1;width:100%;height:152px;border:0;border-radius:12px;margin-top:16px}
+@media(max-width:520px){.song{grid-template-columns:auto minmax(0,1fr)}.song a{grid-column:2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<section id="songs">
+  <div class="wrap">
+    <p class="sub reveal">If my words weren't enough, maybe these will be.</p>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+
+<style>
+#end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 0}
+#end p{color:var(--faint);font-size:14px;margin:0 0 22px;letter-spacing:.04em}
+#end h2{font-size:clamp(48px,9vw,110px);font-style:italic}
+#end .note{color:var(--dim);margin-top:30px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section id="end">
+  <div class="wrap">
+    <p class="reveal">from</p>
+    <h2 class="reveal">unknown guy.</h2>
+    <p class="note reveal">no pressure. no rush. just the truth.</p>
+  </div>
+</section>
+<footer>written quietly, for you.</footer>
+
+<script>
+{
+  const songs=[
+    {id:"0NLm9bQG7ikL5k9x9TtYT7",t:"Here With Me",a:"d4vd"},
+    {id:"5XeFesFbtLpXzIVDNQP22n",t:"I Wanna Be Yours",a:"Arctic Monkeys"},
+    {id:"50x1Ic8CaXkYNvjmxe3WXy",t:"Those Eyes",a:"New West"},
+    {id:"00W5KLqcpTo0po06xoOqbN",t:"Talking to the Moon",a:"Bruno Mars"}
+  ];
+  let top=false;try{top=window.self===window.top}catch(e){}
+  document.getElementById("list").innerHTML=songs.map(s=>`
+    <div class="song reveal">
+      <div class="disc" aria-hidden="true"></div>
+      <div class="info"><h3>${s.t}</h3><span>${s.a}</span></div>
+      <a href="https://open.spotify.com/track/${s.id}" target="_blank" rel="noopener">▶ listen on Spotify</a>
+      ${top?`<iframe src="https://open.spotify.com/embed/track/${s.id}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${s.t} by ${s.a}"></iframe>`:""}
+    </div>`).join("");
+
+  const gate=document.getElementById("gate");
+  document.body.style.overflow="hidden";
+  document.getElementById("open").addEventListener("click",()=>{
+    gate.classList.add("gone");document.body.style.overflow="";
+    setTimeout(()=>document.querySelectorAll("#hero .reveal").forEach(e=>e.classList.add("in")),500);
+  });
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!gate.contains(e.target)&&gate.classList.contains("gone")){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+  watch();document.getElementById("open").addEventListener("click",()=>setTimeout(()=>{io.disconnect();watch()},700));
+
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv=document.getElementById("rain"),ctx=cv.getContext("2d");
+  let W,H,drops=[];
+  const size=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+    drops=Array.from({length:Math.round(W/20)},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*2.2,v:.12+Math.random()*.35,p:Math.random()*6.28,o:.15+Math.random()*.55}))};
+  let t=0;
+  const draw=()=>{ctx.clearRect(0,0,W,H);t+=.005;
+    for(const d of drops){ctx.fillStyle=`rgba(235,235,232,${d.o})`;ctx.beginPath();ctx.arc(d.x+Math.sin(t+d.p)*8*d.r/2,d.y,d.r,0,6.283);ctx.fill();
+      if(!reduce){d.y+=d.v*(d.r/1.4);if(d.y>H+4){d.y=-4;d.x=Math.random()*W}}}
+    if(!reduce)requestAnimationFrame(draw)};
+  const ro=new ResizeObserver(()=>{size();if(reduce)draw()});ro.observe(cv);
+  size();draw();
+}
+</script>
+</body>
+</html>
